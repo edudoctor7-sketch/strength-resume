@@ -149,7 +149,7 @@
     font-weight: 700;
     margin-bottom: 6px;
   }
-  input[type="text"] {
+  input[type="text"], textarea {
     width: 100%;
     padding: 13px 14px;
     border-radius: 14px;
@@ -161,6 +161,26 @@
     font-weight: 600;
     margin-bottom: 14px;
   }
+  textarea { resize: vertical; min-height: 56px; line-height: 1.5; margin-bottom: 6px; }
+  .preview {
+    display: none;
+    background: var(--accent-soft);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .preview.show { display: block; }
+  .preview b { color: var(--accent); font-size: 12px; display: block; margin-bottom: 2px; }
+  .hint { font-size: 12.5px; color: var(--ink-muted); margin: -2px 0 10px; }
+  .mini-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .mini-chip {
+    border: 2px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .mini-chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
   /* Category Tabs */
   .cat-tabs {
@@ -422,7 +442,8 @@
 
     <label class="field-label">나를 표현하는 한 줄 소개 (하나 골라 주세요)</label>
     <div class="chip-list" id="oneliner-list"></div>
-    <input type="text" id="in-custom-one" placeholder="직접 쓰고 싶으면 여기에 적어요 (선택)">
+    <textarea id="in-custom-one" rows="2" placeholder="직접 쓰고 싶으면 여기에 적어요 (선택) 예: 저는 강아지를 좋아하는 사람이에요"></textarea>
+    <div class="preview" id="pv-one"></div>
 
     <label class="field-label">지원 직무 분야 고르기 (공단 적합직무 20종)</label>
     <div class="cat-tabs" id="cat-tabs">
@@ -438,6 +459,15 @@
     <label class="field-label" for="in-custom-job">목록에 없는 직무가 있다면 직접 써 주세요 (선택)</label>
     <input type="text" id="in-custom-job" placeholder="예: 애견 돌봄 보조, 스포츠단 선수">
 
+    <div class="sub-block-title">✍️ 내 이야기를 더하고 싶다면 (선택)</div>
+    <p class="hint">말하듯이 편하게 써도 돼요. 자기소개서 말투로 바꿔 드려요.</p>
+    <label class="field-label" for="in-reason">이 일을 하고 싶은 이유</label>
+    <textarea id="in-reason" rows="2" placeholder="예: 강아지를 좋아해서요 / 손으로 만드는 게 즐거워요"></textarea>
+    <div class="preview" id="pv-reason"></div>
+    <label class="field-label" for="in-skill">내가 이 일을 잘할 수 있는 점</label>
+    <textarea id="in-skill" rows="2" placeholder="예: 꼼꼼하게 확인을 잘해요 / 손재주"></textarea>
+    <div class="preview" id="pv-skill"></div>
+
     <div class="nav-row">
       <button type="button" class="btn btn-primary" id="to-step-2">다음: 성장과정 고르기 →</button>
     </div>
@@ -449,8 +479,12 @@
     <p class="sec-sub">자라면서 배운 점이나 학교·집에서의 경험을 <strong>1개 ~ 2개</strong> 눌러 주세요.</p>
     <div class="chip-list" id="exp-list"></div>
 
-    <label class="field-label" for="in-extra">더 적고 싶은 경험이 있다면 한 줄 써 주세요 (선택)</label>
-    <input type="text" id="in-extra" placeholder="예: 학교 축제 때 음료 만드는 걸 도와줬어요">
+    <label class="field-label" for="in-extra">나만의 경험을 직접 써 보세요 (선택)</label>
+    <textarea id="in-extra" rows="3" placeholder="예: 학교 축제 때 음료 만드는 걸 도와줬어요 / 우리 집 강아지를 매일 산책시켰어요"></textarea>
+    <div class="preview" id="pv-extra"></div>
+
+    <div class="sub-block-title">🌟 경험에서 배운 점 (2개까지, 선택)</div>
+    <div class="mini-chips" id="lesson-list"></div>
 
     <div class="nav-row">
       <button type="button" class="btn btn-sub" id="back-1">← 이전</button>
@@ -466,8 +500,21 @@
     <div class="sub-block-title">👍 나의 장점 (2개까지 선택)</div>
     <div class="chip-list" id="strength-list"></div>
 
+    <label class="field-label" for="in-strength">장점을 직접 더 쓰고 싶다면 (선택)</label>
+    <textarea id="in-strength" rows="2" placeholder="예: 손재주가 좋아요 / 친구들 이야기를 잘 들어줘요"></textarea>
+    <div class="preview" id="pv-strength"></div>
+
     <div class="sub-block-title">🌱 나의 단점과 고치려는 노력 (1개 선택)</div>
     <div class="chip-list" id="weak-list"></div>
+
+    <div class="sub-block-title">✏️ 단점을 직접 쓰고 싶다면 (선택)</div>
+    <p class="hint">직접 쓰면 위의 보기 대신 내가 쓴 내용으로 만들어져요.</p>
+    <label class="field-label" for="in-weak">나의 단점</label>
+    <textarea id="in-weak" rows="2" placeholder="예: 말이 조금 느려요 / 처음 보는 사람이 어색해요"></textarea>
+    <div class="preview" id="pv-weak"></div>
+    <label class="field-label" for="in-effort">고치려고 하는 노력</label>
+    <textarea id="in-effort" rows="2" placeholder="예: 중요한 건 메모를 해요 / 먼저 인사하는 연습을 해요"></textarea>
+    <div class="preview" id="pv-effort"></div>
 
     <div class="nav-row">
       <button type="button" class="btn btn-sub" id="back-2">← 이전</button>
@@ -646,32 +693,141 @@ const WEAKNESSES = [
   { id: "noise", label: "🎧 주변이 시끄러우면 흔들리지만, 눈앞의 일에 집중해요", f: "주변이 소란스러우면 집중이 흐트러질 때가 있지만, 맡은 작업 순서에 마음을 모으고 끝까지 마무리하려 노력하고 있습니다." }
 ];
 
-let state = {
-  step: 1,
-  cat: "it",
-  name: "",
-  oneLinerId: "diligent",
-  customOne: "",
-  jobId: "datalabel",
-  customJob: "",
-  expIds: ["home", "school_cafe"],
-  extra: "",
-  strengthIds: ["time", "tidy"],
-  weakId: "slow"
-};
 
-try {
-  const saved = localStorage.getItem("strength_resume_v3");
-  if (saved) state = { ...state, ...JSON.parse(saved) };
-} catch (e) {}
+/* ===== 보기 확대 ===== */
+ONE_LINERS.push(
+  { id: "duty", label: "💪 맡은 일은 끝까지 책임지는 든든한 사람", f: "맡은 일은 끝까지 책임지고 해내는 든든한 지원자" },
+  { id: "kind", label: "🤝 함께 일하는 동료를 먼저 배려하는 사람", f: "동료를 먼저 배려하고 함께 일하는 즐거움을 아는 지원자" },
+  { id: "brave", label: "🌟 새로운 일도 즐겁게 도전하는 사람", f: "새로운 일도 두려워하지 않고 즐겁게 도전하는 지원자" },
+  { id: "deep", label: "🎯 한 가지에 집중하면 끝까지 몰입하는 사람", f: "한 가지 일에 집중하면 끝까지 몰입하는 지원자" }
+);
+EXPS.push(
+  { id: "volunteer", label: "🙌 봉사활동·학교 행사에 참여했어요", f: "학교와 지역의 봉사활동, 행사에 참여하며 다른 사람을 돕는 기쁨과 함께 협동하는 방법을 배웠습니다" },
+  { id: "club", label: "🎵 동아리·취미 활동을 꾸준히 했어요", f: "동아리와 취미 활동을 꾸준히 이어 오며 한 가지 일에 오래 집중하는 힘을 길렀습니다" },
+  { id: "practice", label: "💼 현장실습·일 체험을 해봤어요", f: "현장실습과 일 체험에 참여하며 출근 시간, 인사, 작업 순서 등 일터의 기본을 몸으로 익혔습니다" },
+  { id: "family", label: "👨‍👩‍👧 가족과 서로 도우며 지냈어요", f: "가족과 함께 생활하며 서로 돕고 배려하는 마음, 그리고 스스로 할 수 있는 일을 늘려 가는 자립심을 배웠습니다" },
+  { id: "sport", label: "🏃 운동·체력 활동을 꾸준히 했어요", f: "운동과 체력 활동을 꾸준히 하며 건강한 몸과 포기하지 않는 끈기를 길렀습니다" }
+);
+STRENGTHS.push(
+  { id: "positive", label: "🌈 긍정적이고 잘 웃어요", f: "어려운 일도 밝게 받아들이고 긍정적으로 생각하는 태도" },
+  { id: "helper", label: "💛 다른 사람을 잘 도와줘요", f: "도움이 필요한 사람을 먼저 살피고 돕는 배려심" },
+  { id: "stamina", label: "🏃 몸을 움직이는 일을 부지런히 해요", f: "몸을 움직이는 일도 지치지 않고 해내는 부지런함" },
+  { id: "honest", label: "✅ 정직하고 약속을 지켜요", f: "작은 일에도 정직하게 행동하고 한 약속은 반드시 지키는 책임감" },
+  { id: "ask", label: "💡 궁금한 건 물어보고 배워요", f: "모르는 것은 바로 질문하고 배우려는 적극적인 자세" }
+);
+WEAKNESSES.push(
+  { id: "hurry", label: "⚡ 급하면 실수하지만, 한 번 더 확인해요", f: "마음이 급해지면 실수를 할 때가 있지만, 일을 마친 뒤 한 번 더 확인하는 습관으로 실수를 줄이고 있습니다." },
+  { id: "ask2", label: "🙊 모르는 걸 바로 못 물어보지만, 메모해서 질문해요", f: "모르는 것이 있어도 바로 질문하지 못할 때가 있지만, 메모해 두었다가 선배에게 차분히 물어보며 해결하려 노력하고 있습니다." },
+  { id: "multi", label: "😅 여러 가지를 한꺼번에 하면 헷갈리지만, 하나씩 적어요", f: "여러 가지를 한꺼번에 하면 헷갈릴 때가 있지만, 할 일을 하나씩 적어 순서대로 처리하려 노력하고 있습니다." }
+);
+const LESSONS = [
+  { id: "resp", label: "책임감" }, { id: "steady", label: "꾸준함" }, { id: "care", label: "배려하는 마음" },
+  { id: "team", label: "협동심" }, { id: "detail", label: "꼼꼼함" }, { id: "conf", label: "자신감" }, { id: "thanks", label: "감사하는 마음" }
+];
 
-function saveState() {
-  try { localStorage.setItem("strength_resume_v3", JSON.stringify(state)); } catch (e) {}
+/* 직접 쓴 직무에 맞춰 문장을 바꾸기 위한 분야별 문구 */
+const DOMAINS = [
+  { re: /애견|강아지|반려|동물|펫|고양이/, motive: "동물을 아끼고 정성껏 돌보는 일에 보람을 느껴 {job} 직무에 지원했습니다.", promise: "입사 후에는 동물의 안전과 청결을 먼저 살피고, 따뜻한 마음으로 돌보는 직원이 되겠습니다." },
+  { re: /카페|커피|바리스타|음료|티마스터/, motive: "손님께 따뜻한 음료와 미소를 전하는 일이 즐거워 {job} 직무에 지원했습니다.", promise: "입사 후에는 위생과 순서를 꼼꼼히 지키며, 손님이 기분 좋게 찾는 공간을 만드는 데 힘을 보태겠습니다." },
+  { re: /청소|미화|세탁|세정|클린/, motive: "어수선한 곳을 깨끗하게 정리해 이용하는 분들이 상쾌함을 느끼도록 돕고 싶어 {job} 직무에 지원했습니다.", promise: "입사 후에는 눈에 잘 보이지 않는 곳까지 정성을 다해 정리하고, 쾌적한 공간을 유지하겠습니다." },
+  { re: /포장|물류|택배|배송|분류|패커/, motive: "물건의 수량과 상태를 정확히 확인하고 안전하게 보내는 일에 흥미가 있어 {job} 직무에 지원했습니다.", promise: "입사 후에는 작은 부분도 놓치지 않고 확인하며, 정해진 시간 안에 정확하게 작업을 마치겠습니다." },
+  { re: /마트|편의점|매장|판매|진열|스태프/, motive: "상품을 보기 좋게 정리하고 손님이 편하게 쇼핑하도록 돕는 일이 즐거워 {job} 직무에 지원했습니다.", promise: "입사 후에는 부지런히 움직이며 매장을 깔끔하게 유지하고, 손님과 동료에게 밝게 인사하겠습니다." },
+  { re: /사무|서류|행정|문서|입력|데이터|라벨|컴퓨터|코딩|프로그래/, motive: "자료를 규칙에 맞게 정리하고 정확하게 처리하는 일에 자신이 있어 {job} 직무에 지원했습니다.", promise: "입사 후에는 알려 주신 내용을 메모하며 정확하게 처리하고, 책임감을 가지고 끝까지 마무리하겠습니다." },
+  { re: /요리|조리|주방|제과|제빵|빵|베이커리/, motive: "정성을 담아 음식을 만들고 깨끗하게 정리하는 일에 보람을 느껴 {job} 직무에 지원했습니다.", promise: "입사 후에는 안전과 위생을 가장 먼저 생각하며, 부지런하고 성실하게 일하겠습니다." },
+  { re: /식물|원예|농장|화분|꽃|재배|새싹/, motive: "식물을 정성껏 키우고 가꾸는 일에서 큰 뿌듯함을 느껴 {job} 직무에 지원했습니다.", promise: "입사 후에는 매일 꾸준한 손길로 식물을 돌보며, 정성껏 건강한 결과를 만들겠습니다." },
+  { re: /체육|운동|스포츠|선수|축구|농구|수영|탁구|배드민턴|볼링|육상|달리기/, motive: "운동을 하며 키운 체력과 도전하는 마음을 살려 {job} 분야에 지원했습니다.", promise: "입사 후에는 꾸준한 훈련과 성실한 태도로 팀에 도움이 되는 구성원이 되겠습니다." },
+  { re: /그림|디자인|삽화|만화|미술|공예|만들기|제작/, motive: "손으로 무언가를 만들고 표현하는 일이 즐거워 {job} 직무에 지원했습니다.", promise: "입사 후에는 섬세한 손길과 꾸준함으로 보는 사람이 기분 좋아지는 결과물을 만들겠습니다." },
+  { re: /도서|책|사서/, motive: "책을 가지런히 정리하고 이용하는 분들이 원하는 책을 쉽게 찾도록 돕고 싶어 {job} 직무에 지원했습니다.", promise: "입사 후에는 차분한 태도로 정리와 관리를 꼼꼼히 하여 모두가 편하게 이용하는 공간을 만들겠습니다." },
+  { re: /병원|간호|돌봄|요양|복지|보조원|휠체어/, motive: "도움이 필요한 분들 곁에서 따뜻하게 힘을 보태고 싶어 {job} 직무에 지원했습니다.", promise: "입사 후에는 위생과 안전 규칙을 지키며, 밝은 인사로 모두가 편안함을 느끼도록 하겠습니다." },
+  { re: /정비|자동차|세차|수리|조립|부품/, motive: "손으로 꼼꼼하게 점검하고 바르게 만드는 일에 흥미가 있어 {job} 직무에 지원했습니다.", promise: "입사 후에는 안전 수칙을 지키며 서두르지 않고 정확하게 작업하는 직원이 되겠습니다." },
+  { re: /음악|노래|연주|공연|댄스|춤|연기|방송|유튜브/, motive: "사람들에게 즐거움과 감동을 전하는 일이 좋아 {job} 분야에 지원했습니다.", promise: "입사 후에는 꾸준한 연습과 성실한 태도로 함께하는 분들에게 즐거움을 드리겠습니다." },
+  { re: /안전|경비|보안|소방|점검|관리/, motive: "주변을 꼼꼼히 살피고 모두의 안전을 지키는 일에 책임감을 느껴 {job} 직무에 지원했습니다.", promise: "입사 후에는 작은 위험도 지나치지 않는 눈썰미로 모두가 안심하는 일터를 만들겠습니다." }
+];
+const domainOf = t => DOMAINS.find(d => d.re.test(t));
+
+/* ===== 말투 바꾸기 (말하듯 쓴 글 → 자기소개서 말투) ===== */
+const SB = 0xAC00;
+const isHangul = c => !!c && c >= "가" && c <= "힣";
+const dec = c => { const n = c.charCodeAt(0) - SB; return { L: Math.floor(n / 588), V: Math.floor((n % 588) / 28), T: n % 28 }; };
+const com = (L, V, T) => String.fromCharCode(SB + L * 588 + V * 28 + T);
+const hasBatchim = w => { const c = w.slice(-1); return isHangul(c) && dec(c).T !== 0; };
+const josa = (w, withB, noB) => (hasBatchim(w) ? withB : noB);
+
+function toPolite(raw) {
+  let s = (raw || "").trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").replace(/[~…]+/g, "").replace(/[.!?。]+$/, "").replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  s = s.replace(/(^|\s)나는(?=\s|$)/g, "$1저는").replace(/(^|\s)내가(?=\s|$)/g, "$1제가")
+       .replace(/^난(?=\s)/, "저는").replace(/^내(?=\s)/, "제").replace(/(^|\s)나의(?=\s)/g, "$1저의")
+       .replace(/엄마/g, "어머니").replace(/아빠/g, "아버지").replace(/쌤/g, "선생님")
+       .replace(/이랑(?=\s|,|$)/g, "과").replace(/([가-힣])랑(?=\s|,|$)/g, "$1와");
+  if (/(니다|니까)$/.test(s)) return s;
+  if (/(서|니까|는데|지만|고|면|도록|려고)요$/.test(s)) return s.replace(/요$/, "");   // 좋아해서요 → 좋아해서
+  if (/(이에요|이예요)$/.test(s)) return s.replace(/(이에요|이예요)$/, "입니다");
+  if (/예요$/.test(s)) return s.replace(/예요$/, "입니다");
+  if (/해요$/.test(s)) return s.replace(/해요$/, "합니다");
+  let m = s.match(/([가-힣])([아어])요$/);
+  if (m) {
+    const d = dec(m[1]);
+    if (d.T === 8) return s.slice(0, -3) + com(d.L, d.V, 17) + "니다";   // 만들어요 → 만듭니다
+    if (d.T !== 0) return s.slice(0, -2) + "습니다";                       // 먹어요 → 먹습니다
+  } else {
+    m = s.match(/([가-힣])요$/);
+    if (m) {
+      const d = dec(m[1]);
+      if (d.T === 0) {
+        const irr = ((d.L === 17 || d.L === 8) && (d.V === 0 || d.V === 4)) || ((d.L === 10 || d.L === 15) && d.V === 4);
+        let V2 = -1;
+        if (irr) V2 = 18;                                  // 아파요 → 아픕니다
+        else if (d.V === 0 || d.V === 4) V2 = d.V;         // 가요 → 갑니다
+        else if (d.V === 9) V2 = 8;                        // 봐요 → 봅니다
+        else if (d.V === 14) V2 = 13;                      // 배워요 → 배웁니다
+        else if (d.V === 6) V2 = d.L === 5 ? 20 : 6;       // 느려요 → 느립니다
+        if (V2 >= 0) return s.slice(0, -2) + com(d.L, V2, 17) + "니다";
+      }
+    }
+  }
+  m = s.match(/([가-힣])([아어])$/);
+  if (m && dec(m[1]).T === 20) return s.slice(0, -1) + "습니다";                 // 했어 → 했습니다
+  if (/(싶|없|많|좋|같|괜찮)[아어]$/.test(s)) return s.slice(0, -1) + "습니다";
+  if (/이야$/.test(s)) return s.replace(/이야$/, "입니다");
+  if (/해$/.test(s) && !/(올해|이번해|새해|매해)$/.test(s)) return s.replace(/해$/, "합니다");
+  if (/다$/.test(s)) {
+    if (/이다$/.test(s)) return s.replace(/이다$/, "입니다");
+    const X = s.slice(-2, -1);
+    if (isHangul(X)) {
+      const d = dec(X);
+      if (d.T === 20) return s.slice(0, -1) + "습니다";                          // 했다 → 했습니다
+      if (/는다$/.test(s)) return s.slice(0, -2) + "습니다";
+      if (d.T === 4) return s.slice(0, -2) + com(d.L, d.V, 17) + "니다";         // 한다 → 합니다
+    }
+  }
+  return s;
+}
+const kindOf = s => /(니다|니까)$/.test(s) ? "sent" : /(서|는데|지만|며|고|면|도록|려고|때문에)$/.test(s) ? "clause" : "phrase";
+function parse(text) {
+  const parts = (text || "").split(/[\n.!?。]+/).map(toPolite).filter(Boolean);
+  return parts.length ? { parts } : null;
+}
+/* 문장이면 그대로, 명사구·이어지는 말이면 알맞게 마무리해서 완성 문장으로 */
+function fin(p, fPhrase, fClause) {
+  return p.parts.map(x => { const k = kindOf(x); return k === "sent" ? x + "." : k === "clause" ? fClause(x) : fPhrase(x); }).join(" ");
 }
 
+/* ===== 상태 ===== */
+const DEFAULT_STATE = {
+  step: 1, cat: "it", name: "", oneLinerId: "diligent", customOne: "", jobId: "datalabel", customJob: "",
+  reason: "", skill: "", expIds: ["home", "school_cafe"], extra: "", lessonIds: [],
+  strengthIds: ["time", "tidy"], customStrength: "", weakId: "slow", customWeak: "", customEffort: ""
+};
+let state = { ...DEFAULT_STATE };
+try {
+  const saved = localStorage.getItem("strength_resume_v4");
+  if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+} catch (e) {}
+const saveState = () => { try { localStorage.setItem("strength_resume_v4", JSON.stringify(state)); } catch (e) {} };
+
 function goStep(n) {
-  state.step = n;
-  saveState();
+  state.step = n; saveState();
   [1, 2, 3, 4].forEach(i => {
     document.getElementById("step-" + i).classList.toggle("hide", i !== n);
     const pill = document.getElementById("sp-" + i);
@@ -679,207 +835,215 @@ function goStep(n) {
     pill.classList.toggle("done", i < n);
   });
   if (n === 4) renderResume();
+  window.scrollTo(0, 0);
 }
 
+function makeChip(label, sel, weak) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = `chip-btn ${weak ? "weak" : ""} ${sel ? "selected" : ""}`;
+  btn.innerHTML = `<span>${label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+  return btn;
+}
 function renderOneLiners() {
-  const list = document.getElementById("oneliner-list");
-  list.innerHTML = "";
+  const list = document.getElementById("oneliner-list"); list.innerHTML = "";
   ONE_LINERS.forEach(o => {
     const sel = !state.customOne.trim() && state.oneLinerId === o.id;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `chip-btn ${sel ? "selected" : ""}`;
-    btn.innerHTML = `<span>${o.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+    const btn = makeChip(o.label, sel);
     btn.addEventListener("click", () => {
-      state.oneLinerId = o.id;
-      state.customOne = "";
-      document.getElementById("in-custom-one").value = "";
-      saveState();
-      renderOneLiners();
+      state.oneLinerId = o.id; state.customOne = "";
+      document.getElementById("in-custom-one").value = ""; updatePreviews();
+      saveState(); renderOneLiners();
     });
     list.appendChild(btn);
   });
 }
-
 function renderCatTabs() {
-  document.querySelectorAll(".cat-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.cat === state.cat);
-  });
+  document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === state.cat));
 }
-
 function updateSelectedBanner() {
   const j = JOBS.find(x => x.id === state.jobId) || JOBS[0];
   const custom = state.customJob.trim();
-  document.getElementById("selected-job-banner").textContent = custom
-    ? `선택한 직무: ✏️ ${custom} (직접 입력)`
-    : `선택한 직무: ${j.emoji} ${j.name}`;
+  document.getElementById("selected-job-banner").textContent = custom ? `선택한 직무: ✏️ ${custom} (직접 입력)` : `선택한 직무: ${j.emoji} ${j.name}`;
 }
-
 function renderJobs() {
-  const grid = document.getElementById("job-grid");
-  grid.innerHTML = "";
+  const grid = document.getElementById("job-grid"); grid.innerHTML = "";
   JOBS.filter(j => j.cat === state.cat).forEach(j => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `choice-card ${!state.customJob.trim() && state.jobId === j.id ? "selected" : ""}`;
     btn.innerHTML = `<span class="choice-emoji">${j.emoji}</span><span class="choice-name">${j.name}</span><span class="choice-desc">${j.desc}</span>`;
     btn.addEventListener("click", () => {
-      state.jobId = j.id;
-      state.customJob = "";
+      state.jobId = j.id; state.customJob = "";
       document.getElementById("in-custom-job").value = "";
-      saveState();
-      renderJobs();
-      updateSelectedBanner();
+      saveState(); renderJobs();
     });
     grid.appendChild(btn);
   });
   updateSelectedBanner();
 }
+document.querySelectorAll(".cat-btn").forEach(btn => btn.addEventListener("click", () => {
+  state.cat = btn.dataset.cat; saveState(); renderCatTabs(); renderJobs();
+}));
 
-document.querySelectorAll(".cat-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    state.cat = btn.dataset.cat;
-    saveState();
-    renderCatTabs();
-    renderJobs();
-  });
-});
-
+function toggleMulti(key, id, max, minKeep) {
+  const arr = state[key];
+  if (arr.includes(id)) { if (arr.length > minKeep) state[key] = arr.filter(k => k !== id); }
+  else { if (arr.length >= max) arr.shift(); arr.push(id); }
+  saveState();
+}
 function renderExps() {
-  const list = document.getElementById("exp-list");
-  list.innerHTML = "";
+  const list = document.getElementById("exp-list"); list.innerHTML = "";
   EXPS.forEach(x => {
-    const sel = state.expIds.includes(x.id);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `chip-btn ${sel ? "selected" : ""}`;
-    btn.innerHTML = `<span>${x.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
-    btn.addEventListener("click", () => {
-      if (sel) {
-        if (state.expIds.length > 1) state.expIds = state.expIds.filter(k => k !== x.id);
-      } else {
-        if (state.expIds.length >= 2) state.expIds.shift();
-        state.expIds.push(x.id);
-      }
-      saveState();
-      renderExps();
-    });
+    const btn = makeChip(x.label, state.expIds.includes(x.id));
+    btn.addEventListener("click", () => { toggleMulti("expIds", x.id, 2, 0); renderExps(); });
     list.appendChild(btn);
   });
 }
-
+function renderLessons() {
+  const list = document.getElementById("lesson-list"); list.innerHTML = "";
+  LESSONS.forEach(x => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `mini-chip ${state.lessonIds.includes(x.id) ? "selected" : ""}`;
+    btn.textContent = x.label;
+    btn.addEventListener("click", () => { toggleMulti("lessonIds", x.id, 2, 0); renderLessons(); });
+    list.appendChild(btn);
+  });
+}
 function renderStrengths() {
-  const list = document.getElementById("strength-list");
-  list.innerHTML = "";
+  const list = document.getElementById("strength-list"); list.innerHTML = "";
   STRENGTHS.forEach(s => {
-    const sel = state.strengthIds.includes(s.id);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `chip-btn ${sel ? "selected" : ""}`;
-    btn.innerHTML = `<span>${s.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+    const btn = makeChip(s.label, state.strengthIds.includes(s.id));
+    btn.addEventListener("click", () => { toggleMulti("strengthIds", s.id, 2, 1); renderStrengths(); });
+    list.appendChild(btn);
+  });
+}
+function renderWeaknesses() {
+  const list = document.getElementById("weak-list"); list.innerHTML = "";
+  WEAKNESSES.forEach(w => {
+    const btn = makeChip(w.label, state.weakId === w.id, true);
     btn.addEventListener("click", () => {
-      if (sel) {
-        if (state.strengthIds.length > 1) state.strengthIds = state.strengthIds.filter(x => x !== s.id);
-      } else {
-        if (state.strengthIds.length >= 2) state.strengthIds.shift();
-        state.strengthIds.push(s.id);
-      }
-      saveState();
-      renderStrengths();
+      state.weakId = w.id; state.customWeak = ""; state.customEffort = "";
+      document.getElementById("in-weak").value = ""; document.getElementById("in-effort").value = "";
+      updatePreviews(); saveState(); renderWeaknesses();
     });
     list.appendChild(btn);
   });
 }
 
-function renderWeaknesses() {
-  const list = document.getElementById("weak-list");
-  list.innerHTML = "";
-  WEAKNESSES.forEach(w => {
-    const sel = state.weakId === w.id;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `chip-btn weak ${sel ? "selected" : ""}`;
-    btn.innerHTML = `<span>${w.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
-    btn.addEventListener("click", () => {
-      state.weakId = w.id;
-      saveState();
-      renderWeaknesses();
-    });
-    list.appendChild(btn);
-  });
+/* ===== 문장 만들기 ===== */
+const GENERIC_JOB = {
+  motive: j => `${j} 일에 관심을 갖고, 맡은 일을 책임감 있게 배우며 해내고 싶어 지원했습니다.`,
+  promise: j => `입사 후에는 배우는 자세와 성실함으로 ${j} 업무를 빠르게 익혀 꼭 필요한 동료가 되겠습니다.`
+};
+const fromReason = p => fin(p, ph => `특히 ${ph}에 대한 관심이 큽니다.`, cl => `특히 ${cl} 이 일에 더욱 마음이 끌렸습니다.`);
+const fromSkill = p => fin(p, ph => `제 강점인 ${ph}${josa(ph, "을", "를")} 살려 일하겠습니다.`, cl => `${cl} 동료들과 함께 일하는 데 큰 힘이 될 것입니다.`);
+const fromExtra = p => fin(p, ph => `${ph}${josa(ph, "을", "를")} 직접 경험했습니다.`, cl => `${cl} 열심히 참여했습니다.`);
+const fromStrength = p => fin(p, ph => `${ph}${josa(ph, "이", "가")} 저의 또 다른 장점입니다.`, cl => `${cl} 주변 분들께 도움이 되려고 노력합니다.`);
+const fromWeak = p => fin(p, ph => `저의 단점은 ${ph}입니다.`, cl => `${cl} 어려움을 겪을 때가 있습니다.`);
+function fromEffort(p) {
+  return p.parts.map((x, i) => {
+    const k = kindOf(x), pre = i === 0 ? "이를 보완하기 위해 " : "";
+    return k === "sent" ? `${pre}${x}.` : k === "clause" ? `${pre}${x} 꾸준히 노력하고 있습니다.` : `${pre}${x}${josa(x, "을", "를")} 실천하며 노력하고 있습니다.`;
+  }).join(" ");
+}
+function fromOne(p) {
+  return fin(p, ph => /^(저는|제가)/.test(ph) ? `${ph}입니다.` : `저는 ${ph}입니다.`, cl => `${cl} 늘 최선을 다하는 사람입니다.`);
 }
 
 function buildText() {
   const customJob = state.customJob.trim();
   const baseJob = JOBS.find(j => j.id === state.jobId) || JOBS[0];
-  const job = customJob
-    ? {
-        emoji: "✏️",
-        name: customJob,
-        motiveF: `제가 평소에 관심을 가지고 준비해 온 ${customJob} 분야에 꼭 도전하고 싶어 지원했습니다.`,
-        motiveH: `제가 평소에 관심을 가지고 준비해 온 ${customJob} 일을 꼭 해보고 싶어서 지원했어요.`,
-        promiseF: `입사 후에는 배우는 자세와 성실함으로 ${customJob} 업무를 빠르게 익히고 꼭 필요한 동료가 되겠습니다.`,
-        promiseH: `입사 후에는 열심히 배우고 성실하게 일해서 ${customJob} 업무에 꼭 필요한 동료가 될게요.`
-      }
-    : baseJob;
+  let job;
+  if (customJob) {
+    const dm = domainOf(customJob);
+    job = {
+      emoji: "✏️", name: customJob,
+      motiveF: dm ? dm.motive.replace(/\{job\}/g, customJob) : GENERIC_JOB.motive(customJob),
+      promiseF: dm ? dm.promise : GENERIC_JOB.promise(customJob)
+    };
+  } else job = baseJob;
 
   const name = state.name.trim();
   const customOne = state.customOne.trim();
   const oneObj = ONE_LINERS.find(o => o.id === state.oneLinerId) || ONE_LINERS[0];
+  const po = parse(customOne);
+  const oneLine = po ? `"${fromOne(po)}"` : `"저는 ${oneObj.f}${name ? " " + name + "입니다" : "입니다"}."`;
 
-  const oneLine = customOne
-    ? customOne
-    : `"저는 ${oneObj.f}${name ? " " + name + "입니다" : "입니다"}."`;
-
+  // 1. 성장과정
   const exps = EXPS.filter(e => state.expIds.includes(e.id));
-  const extra = state.extra.trim();
-  const extraLine = extra
-    ? ` 특히 "${extra}" 경험을 통해 일하는 보람과 즐거움을 크게 느꼈습니다.`
-    : "";
-  const pGrowth = exps.map(e => e.f).join(". ") + "." + extraLine;
+  const pe = parse(state.extra);
+  const g = [];
+  if (exps.length) g.push(exps.map(e => e.f).join(". ") + ".");
+  if (pe) g.push((exps.length ? "또한 " : "") + fromExtra(pe));
+  const lessons = LESSONS.filter(l => state.lessonIds.includes(l.id)).map(l => l.label);
+  if (lessons.length) {
+    const t = lessons.length === 2 ? `${lessons[0]}${josa(lessons[0], "과", "와")} ${lessons[1]}` : lessons[0];
+    g.push(`이러한 경험을 통해 ${t}${josa(t, "을", "를")} 배웠습니다.`);
+  } else if (pe && !exps.length) {
+    g.push("이러한 경험은 제가 일을 대하는 태도를 더욱 단단하게 만들어 주었습니다.");
+  }
+  if (!g.length) g.push(EXPS[0].f + ".");
+  const pGrowth = g.join(" ");
 
+  // 2. 성격의 장·단점
   const strs = STRENGTHS.filter(s => state.strengthIds.includes(s.id));
-  const weakObj = WEAKNESSES.find(w => w.id === state.weakId) || WEAKNESSES[0];
   const strJoined = strs.map(s => s.f).join(", 그리고 ");
-  const pPersonality = `저의 장점은 ${strJoined}입니다. 반면 ${weakObj.f}`;
+  const ps = parse(state.customStrength);
+  const pw = parse(state.customWeak);
+  const pf = parse(state.customEffort);
+  let weakPart;
+  if (pw) {
+    weakPart = "반면 " + fromWeak(pw) + " " + (pf ? fromEffort(pf) : "이를 보완하기 위해 하나씩 연습하며 꾸준히 노력하고 있습니다.");
+  } else {
+    const weakObj = WEAKNESSES.find(w => w.id === state.weakId) || WEAKNESSES[0];
+    weakPart = "반면 " + weakObj.f;
+  }
+  const pPersonality = `저의 장점은 ${strJoined}입니다.` + (ps ? " 또한 " + fromStrength(ps) : "") + " " + weakPart;
 
-  const pMotive = job.motiveF;
-  const pPromise = job.promiseF;
+  // 3. 지원동기 / 4. 입사 후 포부
+  const pr = parse(state.reason), pk = parse(state.skill);
+  const pMotive = job.motiveF + (pr ? " " + fromReason(pr) : "");
+  const pPromise = (pk ? fromSkill(pk) + " " : "") + job.promiseF;
 
   return { job, oneLine, pGrowth, pPersonality, pMotive, pPromise };
 }
 
 function renderResume() {
   const { oneLine, pGrowth, pPersonality, pMotive, pPromise } = buildText();
-  document.getElementById("oneline-output").innerHTML = `
-    <small>✨ 나를 표현하는 한 줄 소개</small>
-    <p>${oneLine}</p>
-  `;
-  document.getElementById("resume-output").innerHTML = `
-    <p class="resume-para"><strong>1. 성장과정</strong>${pGrowth}</p>
-    <p class="resume-para"><strong>2. 성격의 장·단점</strong>${pPersonality}</p>
-    <p class="resume-para"><strong>3. 지원동기</strong>${pMotive}</p>
-    <p class="resume-para"><strong>4. 입사 후 포부</strong>${pPromise}</p>
-  `;
+  document.getElementById("oneline-output").innerHTML = `<small>✨ 나를 표현하는 한 줄 소개</small><p></p>`;
+  document.querySelector("#oneline-output p").textContent = oneLine;
+  const box = document.getElementById("resume-output"); box.innerHTML = "";
+  [["1. 성장과정", pGrowth], ["2. 성격의 장·단점", pPersonality], ["3. 지원동기", pMotive], ["4. 입사 후 포부", pPromise]].forEach(([h, t]) => {
+    const p = document.createElement("p"); p.className = "resume-para";
+    const st = document.createElement("strong"); st.textContent = h;
+    p.appendChild(st); p.appendChild(document.createTextNode(t)); box.appendChild(p);
+  });
 }
 
-document.getElementById("in-name").value = state.name;
-document.getElementById("in-custom-one").value = state.customOne;
-document.getElementById("in-custom-job").value = state.customJob;
-document.getElementById("in-extra").value = state.extra;
-
-document.getElementById("in-name").addEventListener("input", e => { state.name = e.target.value; saveState(); });
-document.getElementById("in-custom-one").addEventListener("input", e => {
-  state.customOne = e.target.value;
-  saveState();
-  renderOneLiners();
+/* ===== 입력칸 · 미리보기 ===== */
+const PREVIEWS = [
+  ["in-custom-one", "pv-one", fromOne], ["in-extra", "pv-extra", fromExtra], ["in-reason", "pv-reason", fromReason],
+  ["in-skill", "pv-skill", fromSkill], ["in-strength", "pv-strength", fromStrength], ["in-weak", "pv-weak", fromWeak], ["in-effort", "pv-effort", fromEffort]
+];
+function updatePreviews() {
+  PREVIEWS.forEach(([inId, pvId, fn]) => {
+    const pv = document.getElementById(pvId), p = parse(document.getElementById(inId).value);
+    if (p) { pv.innerHTML = "<b>👉 자기소개서에는 이렇게 들어가요</b>"; pv.appendChild(document.createTextNode(fn(p))); pv.classList.add("show"); }
+    else { pv.classList.remove("show"); pv.textContent = ""; }
+  });
+}
+const FIELDS = { "in-name": "name", "in-custom-one": "customOne", "in-custom-job": "customJob", "in-reason": "reason", "in-skill": "skill",
+  "in-extra": "extra", "in-strength": "customStrength", "in-weak": "customWeak", "in-effort": "customEffort" };
+Object.entries(FIELDS).forEach(([id, key]) => {
+  const el = document.getElementById(id); el.value = state[key];
+  el.addEventListener("input", e => {
+    state[key] = e.target.value; saveState(); updatePreviews();
+    if (key === "customOne") renderOneLiners();
+    if (key === "customJob") renderJobs();
+  });
 });
-document.getElementById("in-custom-job").addEventListener("input", e => {
-  state.customJob = e.target.value;
-  saveState();
-  renderJobs();
-});
-document.getElementById("in-extra").addEventListener("input", e => { state.extra = e.target.value; saveState(); });
 
 document.getElementById("to-step-2").addEventListener("click", () => goStep(2));
 document.getElementById("back-1").addEventListener("click", () => goStep(1));
@@ -889,108 +1053,79 @@ document.getElementById("to-step-4").addEventListener("click", () => goStep(4));
 document.getElementById("back-3").addEventListener("click", () => goStep(3));
 
 document.getElementById("btn-reset").addEventListener("click", () => {
-  state = { step: 1, cat: "it", name: "", oneLinerId: "diligent", customOne: "", jobId: "datalabel", customJob: "", expIds: ["home", "school_cafe"], extra: "", strengthIds: ["time", "tidy"], weakId: "slow" };
-  document.getElementById("in-name").value = "";
-  document.getElementById("in-custom-one").value = "";
-  document.getElementById("in-custom-job").value = "";
-  document.getElementById("in-extra").value = "";
-  saveState();
-  renderOneLiners(); renderCatTabs(); renderJobs(); renderExps(); renderStrengths(); renderWeaknesses();
+  state = { ...DEFAULT_STATE, expIds: ["home", "school_cafe"], strengthIds: ["time", "tidy"], lessonIds: [] };
+  Object.keys(FIELDS).forEach(id => { document.getElementById(id).value = ""; });
+  saveState(); updatePreviews();
+  renderOneLiners(); renderCatTabs(); renderJobs(); renderExps(); renderLessons(); renderStrengths(); renderWeaknesses();
   goStep(1);
 });
 
+/* ===== 이미지로 저장 (글이 길어져도 잘리지 않게 높이를 자동 계산) ===== */
+const FONT = "'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
+function wrapLines(ctx, text, maxW) {
+  const lines = []; let line = "";
+  text.split(" ").forEach(word => {
+    const test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width <= maxW) { line = test; return; }
+    if (line) lines.push(line);
+    line = "";
+    for (const ch of word) {
+      if (ctx.measureText(line + ch).width > maxW && line) { lines.push(line); line = ch; } else line += ch;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
 document.getElementById("btn-save-img").addEventListener("click", () => {
   const { job, oneLine, pGrowth, pPersonality, pMotive, pPromise } = buildText();
-  const c = document.getElementById("res-canvas");
-  const ctx = c.getContext("2d");
+  const c = document.getElementById("res-canvas"), ctx = c.getContext("2d"), W = 940;
+  const secs = [["1. 성장과정", pGrowth], ["2. 성격의 장·단점", pPersonality], ["3. 지원동기", pMotive], ["4. 입사 후 포부", pPromise]];
+  ctx.font = `bold 23px ${FONT}`;
+  const oneLines = wrapLines(ctx, oneLine, W - 170);
+  const boxH = Math.max(94, 42 + oneLines.length * 32);
+  ctx.font = `21.5px ${FONT}`;
+  const bodies = secs.map(([h, t]) => wrapLines(ctx, t, W - 204));
+  const mainTop = 154 + boxH + 20;
+  const mainH = 58 + bodies.reduce((a, l) => a + 38 + l.length * 33 + 28, 0);
+  const H = mainTop + mainH + 90;
+  c.width = W; c.height = H;                       // 크기를 바꾸면 그림판이 초기화되므로 이 뒤에 그린다
 
-  ctx.fillStyle = "#f6f8f5";
-  ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = "#2b7a4b";
-  ctx.fillRect(0, 0, c.width, 20);
+  ctx.fillStyle = "#f6f8f5"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#2b7a4b"; ctx.fillRect(0, 0, W, 20);
+  ctx.textAlign = "center"; ctx.fillStyle = "#2b7a4b"; ctx.font = `bold 24px ${FONT}`;
+  ctx.fillText("나만의 강점 자기소개서 · 미래인재교육원", W / 2, 74);
+  ctx.fillStyle = "#1b241d"; ctx.font = `bold 36px ${FONT}`;
+  ctx.fillText(`${job.emoji} ${job.name}`, W / 2, 126);
 
-  ctx.fillStyle = "#2b7a4b";
-  ctx.font = "bold 24px Pretendard, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("나만의 강점 자기소개서 · 미래인재교육원", c.width / 2, 74);
+  ctx.fillStyle = "#e6f2eb"; ctx.fillRect(60, 154, W - 120, boxH);
+  ctx.strokeStyle = "#2b7a4b"; ctx.lineWidth = 3; ctx.strokeRect(60, 154, W - 120, boxH);
+  ctx.fillStyle = "#1b241d"; ctx.font = `bold 23px ${FONT}`;
+  const oy = 154 + (boxH - oneLines.length * 32) / 2 + 24;
+  oneLines.forEach((l, i) => ctx.fillText(l, W / 2, oy + i * 32));
 
-  ctx.fillStyle = "#1b241d";
-  ctx.font = "bold 36px Pretendard, sans-serif";
-  ctx.fillText(`${job.emoji} ${job.name}`, c.width / 2, 126);
-
-  // One-liner box
-  ctx.fillStyle = "#e6f2eb";
-  ctx.fillRect(60, 154, c.width - 120, 94);
-  ctx.strokeStyle = "#2b7a4b";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(60, 154, c.width - 120, 94);
-
-  function wrap(text, x, y, maxW, lh) {
-    let line = "";
-    for (let i = 0; i < text.length; i++) {
-      const t = line + text[i];
-      if (ctx.measureText(t).width > maxW && i > 0) {
-        ctx.fillText(line, x, y);
-        line = text[i];
-        y += lh;
-      } else line = t;
-    }
-    ctx.fillText(line, x, y);
-    return y + lh;
-  }
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#1b241d";
-  ctx.font = "bold 23px Pretendard, sans-serif";
-  wrap(oneLine, c.width / 2, 196, c.width - 170, 32);
-
-  // Main 4 sections box
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(60, 268, c.width - 120, 1120);
-  ctx.strokeStyle = "#d9e3da";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(60, 268, c.width - 120, 1120);
-
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(60, mainTop, W - 120, mainH);
+  ctx.strokeStyle = "#d9e3da"; ctx.lineWidth = 3; ctx.strokeRect(60, mainTop, W - 120, mainH);
   ctx.textAlign = "left";
-  let y = 326;
-  [
-    ["1. 성장과정", pGrowth],
-    ["2. 성격의 장·단점", pPersonality],
-    ["3. 지원동기", pMotive],
-    ["4. 입사 후 포부", pPromise]
-  ].forEach(([head, body]) => {
-    ctx.fillStyle = "#2b7a4b";
-    ctx.font = "bold 23px Pretendard, sans-serif";
-    ctx.fillText(head, 102, y);
-    y += 38;
-    ctx.fillStyle = "#1b241d";
-    ctx.font = "21.5px Pretendard, sans-serif";
-    y = wrap(body, 102, y, c.width - 204, 33) + 28;
+  let y = mainTop + 58;
+  secs.forEach(([head], i) => {
+    ctx.fillStyle = "#2b7a4b"; ctx.font = `bold 23px ${FONT}`; ctx.fillText(head, 102, y); y += 38;
+    ctx.fillStyle = "#1b241d"; ctx.font = `21.5px ${FONT}`;
+    bodies[i].forEach(l => { ctx.fillText(l, 102, y); y += 33; });
+    y += 28;
   });
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#58665b";
-  ctx.font = "21px Pretendard, sans-serif";
-  ctx.fillText("내 강점으로 당당하게! · 미래인재교육원", c.width / 2, 1438);
+  ctx.textAlign = "center"; ctx.fillStyle = "#58665b"; ctx.font = `21px ${FONT}`;
+  ctx.fillText("내 강점으로 당당하게! · 미래인재교육원", W / 2, H - 38);
 
   const a = document.createElement("a");
-  a.download = "strength-resume.png";
-  a.href = c.toDataURL("image/png");
-  a.click();
+  a.download = "strength-resume.png"; a.href = c.toDataURL("image/png"); a.click();
 });
 
-renderOneLiners();
-renderCatTabs();
-renderJobs();
-renderExps();
-renderStrengths();
-renderWeaknesses();
+renderOneLiners(); renderCatTabs(); renderJobs(); renderExps(); renderLessons(); renderStrengths(); renderWeaknesses();
+updatePreviews();
 goStep(state.step);
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  });
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
 }
 </script>
 </body>
