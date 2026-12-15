@@ -174,6 +174,8 @@
   }
   .preview.show { display: block; }
   .preview b { color: var(--accent); font-size: 12px; display: block; margin-bottom: 2px; }
+  .warn { display: none; background: var(--warn-soft); color: var(--accent-2); border-radius: 12px; padding: 10px 13px; font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+  .warn.show { display: block; }
   .hint { font-size: 12.5px; color: var(--ink-muted); margin: -2px 0 10px; }
   .mini-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
   .mini-chip {
@@ -468,6 +470,7 @@
     <textarea id="in-skill" rows="2" placeholder="예: 꼼꼼하게 확인을 잘해요 / 손재주"></textarea>
     <div class="preview" id="pv-skill"></div>
 
+    <div class="warn" id="warn-1"></div>
     <div class="nav-row">
       <button type="button" class="btn btn-primary" id="to-step-2">다음: 성장과정 고르기 →</button>
     </div>
@@ -476,7 +479,7 @@
   <!-- STEP 2: GROWTH -->
   <section id="step-2" class="card hide">
     <h2 class="sec-title">2. 성장과정을 골라요</h2>
-    <p class="sec-sub">자라면서 배운 점이나 학교·집에서의 경험을 <strong>1개 ~ 2개</strong> 눌러 주세요.</p>
+    <p class="sec-sub">나에게 해당하는 경험만 <strong>1개 ~ 2개</strong> 눌러 주세요. 해당하는 게 없으면 아래에 직접 써도 돼요.</p>
     <div class="chip-list" id="exp-list"></div>
 
     <label class="field-label" for="in-extra">나만의 경험을 직접 써 보세요 (선택)</label>
@@ -486,6 +489,7 @@
     <div class="sub-block-title">🌟 경험에서 배운 점 (2개까지, 선택)</div>
     <div class="mini-chips" id="lesson-list"></div>
 
+    <div class="warn" id="warn-2"></div>
     <div class="nav-row">
       <button type="button" class="btn btn-sub" id="back-1">← 이전</button>
       <button type="button" class="btn btn-primary" id="to-step-3">다음: 성격 장·단점 →</button>
@@ -516,6 +520,7 @@
     <textarea id="in-effort" rows="2" placeholder="예: 중요한 건 메모를 해요 / 먼저 인사하는 연습을 해요"></textarea>
     <div class="preview" id="pv-effort"></div>
 
+    <div class="warn" id="warn-3"></div>
     <div class="nav-row">
       <button type="button" class="btn btn-sub" id="back-2">← 이전</button>
       <button type="button" class="btn btn-primary" id="to-step-4">자기소개서 완성하기 ✨</button>
@@ -815,16 +820,16 @@ function fin(p, fPhrase, fClause) {
 
 /* ===== 상태 ===== */
 const DEFAULT_STATE = {
-  step: 1, cat: "it", name: "", oneLinerId: "diligent", customOne: "", jobId: "datalabel", customJob: "",
-  reason: "", skill: "", expIds: ["home", "school_cafe"], extra: "", lessonIds: [],
-  strengthIds: ["time", "tidy"], customStrength: "", weakId: "slow", customWeak: "", customEffort: ""
+  step: 1, cat: "it", name: "", oneLinerId: "", customOne: "", jobId: "", customJob: "",
+  reason: "", skill: "", expIds: [], extra: "", lessonIds: [],
+  strengthIds: [], customStrength: "", weakId: "", customWeak: "", customEffort: ""
 };
 let state = { ...DEFAULT_STATE };
 try {
-  const saved = localStorage.getItem("strength_resume_v4");
+  const saved = localStorage.getItem("strength_resume_v5");
   if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
 } catch (e) {}
-const saveState = () => { try { localStorage.setItem("strength_resume_v4", JSON.stringify(state)); } catch (e) {} };
+const saveState = () => { try { localStorage.setItem("strength_resume_v5", JSON.stringify(state)); } catch (e) {} };
 
 function goStep(n) {
   state.step = n; saveState();
@@ -862,9 +867,9 @@ function renderCatTabs() {
   document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === state.cat));
 }
 function updateSelectedBanner() {
-  const j = JOBS.find(x => x.id === state.jobId) || JOBS[0];
+  const j = JOBS.find(x => x.id === state.jobId);
   const custom = state.customJob.trim();
-  document.getElementById("selected-job-banner").textContent = custom ? `선택한 직무: ✏️ ${custom} (직접 입력)` : `선택한 직무: ${j.emoji} ${j.name}`;
+  document.getElementById("selected-job-banner").textContent = custom ? `선택한 직무: ✏️ ${custom} (직접 입력)` : j ? `선택한 직무: ${j.emoji} ${j.name}` : "선택한 직무: 아직 고르지 않았어요";
 }
 function renderJobs() {
   const grid = document.getElementById("job-grid"); grid.innerHTML = "";
@@ -915,14 +920,14 @@ function renderStrengths() {
   const list = document.getElementById("strength-list"); list.innerHTML = "";
   STRENGTHS.forEach(s => {
     const btn = makeChip(s.label, state.strengthIds.includes(s.id));
-    btn.addEventListener("click", () => { toggleMulti("strengthIds", s.id, 2, 1); renderStrengths(); });
+    btn.addEventListener("click", () => { toggleMulti("strengthIds", s.id, 2, 0); renderStrengths(); });
     list.appendChild(btn);
   });
 }
 function renderWeaknesses() {
   const list = document.getElementById("weak-list"); list.innerHTML = "";
   WEAKNESSES.forEach(w => {
-    const btn = makeChip(w.label, state.weakId === w.id, true);
+    const btn = makeChip(w.label, state.weakId === w.id && !state.customWeak.trim(), true);
     btn.addEventListener("click", () => {
       state.weakId = w.id; state.customWeak = ""; state.customEffort = "";
       document.getElementById("in-weak").value = ""; document.getElementById("in-effort").value = "";
@@ -984,7 +989,6 @@ function buildText() {
   } else if (pe && !exps.length) {
     g.push("이러한 경험은 제가 일을 대하는 태도를 더욱 단단하게 만들어 주었습니다.");
   }
-  if (!g.length) g.push(EXPS[0].f + ".");
   const pGrowth = g.join(" ");
 
   // 2. 성격의 장·단점
@@ -997,10 +1001,13 @@ function buildText() {
   if (pw) {
     weakPart = "반면 " + fromWeak(pw) + " " + (pf ? fromEffort(pf) : "이를 보완하기 위해 하나씩 연습하며 꾸준히 노력하고 있습니다.");
   } else {
-    const weakObj = WEAKNESSES.find(w => w.id === state.weakId) || WEAKNESSES[0];
-    weakPart = "반면 " + weakObj.f;
+    const weakObj = WEAKNESSES.find(w => w.id === state.weakId);
+    weakPart = weakObj ? "반면 " + weakObj.f : "";
   }
-  const pPersonality = `저의 장점은 ${strJoined}입니다.` + (ps ? " 또한 " + fromStrength(ps) : "") + " " + weakPart;
+  let sPart = strs.length ? `저의 장점은 ${strJoined}입니다.` : "";
+  if (ps) sPart += (sPart ? " 또한 " : "") + fromStrength(ps);
+  if (!sPart) weakPart = weakPart.replace(/^반면 /, "");
+  const pPersonality = [sPart, weakPart].filter(Boolean).join(" ");
 
   // 3. 지원동기 / 4. 입사 후 포부
   const pr = parse(state.reason), pk = parse(state.skill);
@@ -1042,18 +1049,27 @@ Object.entries(FIELDS).forEach(([id, key]) => {
     state[key] = e.target.value; saveState(); updatePreviews();
     if (key === "customOne") renderOneLiners();
     if (key === "customJob") renderJobs();
+    if (key === "customWeak") renderWeaknesses();
   });
 });
 
-document.getElementById("to-step-2").addEventListener("click", () => goStep(2));
+function guard(n, ok, msg) {
+  const w = document.getElementById("warn-" + n);
+  w.textContent = ok ? "" : msg; w.classList.toggle("show", !ok);
+  if (ok) goStep(n + 1); else w.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+document.getElementById("to-step-2").addEventListener("click", () =>
+  guard(1, (state.customOne.trim() || state.oneLinerId) && (state.customJob.trim() || state.jobId), "한 줄 소개와 지원 직무를 골라 주세요. (직접 써도 돼요)"));
 document.getElementById("back-1").addEventListener("click", () => goStep(1));
-document.getElementById("to-step-3").addEventListener("click", () => goStep(3));
+document.getElementById("to-step-3").addEventListener("click", () =>
+  guard(2, state.expIds.length || state.extra.trim(), "성장과정에서 해당하는 경험을 1개 이상 고르거나 직접 써 주세요."));
 document.getElementById("back-2").addEventListener("click", () => goStep(2));
-document.getElementById("to-step-4").addEventListener("click", () => goStep(4));
+document.getElementById("to-step-4").addEventListener("click", () =>
+  guard(3, (state.strengthIds.length || state.customStrength.trim()) && (state.weakId || state.customWeak.trim()), "장점(1~2개)과 단점(1개)을 골라 주세요. (직접 써도 돼요)"));
 document.getElementById("back-3").addEventListener("click", () => goStep(3));
 
 document.getElementById("btn-reset").addEventListener("click", () => {
-  state = { ...DEFAULT_STATE, expIds: ["home", "school_cafe"], strengthIds: ["time", "tidy"], lessonIds: [] };
+  state = { ...DEFAULT_STATE, expIds: [], strengthIds: [], lessonIds: [] };
   Object.keys(FIELDS).forEach(id => { document.getElementById(id).value = ""; });
   saveState(); updatePreviews();
   renderOneLiners(); renderCatTabs(); renderJobs(); renderExps(); renderLessons(); renderStrengths(); renderWeaknesses();
