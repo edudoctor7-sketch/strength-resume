@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2b7a4b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="강점 자소서">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>나만의 강점 자기소개서</title>
+<style>
+  :root {
+    --bg: #f6f8f5;
+    --surface: #ffffff;
+    --surface-2: #edf2ec;
+    --ink: #1b241d;
+    --ink-muted: #58665b;
+    --line: rgba(27, 36, 29, 0.12);
+    --accent: #2b7a4b;
+    --accent-2: #e07a38;
+    --accent-soft: rgba(43, 122, 75, 0.11);
+    --warn-soft: rgba(224, 122, 56, 0.12);
+    --shadow: 0 12px 28px rgba(27, 36, 29, 0.07);
+    --radius: 22px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111612;
+      --surface: #1a211c;
+      --surface-2: #232d26;
+      --ink: #f1f6f2;
+      --ink-muted: #a2b2a6;
+      --line: rgba(241, 246, 242, 0.13);
+      --accent: #4ec47d;
+      --accent-2: #f49b5c;
+      --accent-soft: rgba(78, 196, 125, 0.16);
+      --warn-soft: rgba(244, 155, 92, 0.16);
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body {
+    padding: 16px 14px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: clamp(24px, 5.5vw, 31px);
+    font-weight: 400;
+  }
+  .header p {
+    margin: 6px 0 0;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+  }
+
+  /* Stepper */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .step-pill {
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    border: 1.5px solid transparent;
+  }
+  .step-pill.active {
+    background: var(--surface);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .step-pill.done {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+  }
+  .hide { display: none; }
+
+  .sec-title {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .sec-sub {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .sub-block-title {
+    margin: 18px 0 8px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  /* Category Tabs */
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 560px) {
+    .cat-tabs { grid-template-columns: repeat(4, 1fr); }
+  }
+  .cat-btn {
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .cat-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Grid choices */
+  .job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .choice-card {
+    text-align: left;
+    border: 2px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 12px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+  .choice-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .choice-card:active { transform: scale(0.98); }
+  .choice-emoji { font-size: 21px; display: block; margin-bottom: 3px; }
+  .choice-name { font-size: 14.5px; font-weight: 800; display: block; line-height: 1.3; }
+  .choice-desc { font-size: 12px; color: var(--ink-muted); display: block; margin-top: 3px; }
+
+  .selected-banner {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip-btn {
+    width: 100%;
+    text-align: left;
+    border: 2px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 15px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .chip-btn.weak.selected {
+    border-color: var(--accent-2);
+    background: var(--warn-soft);
+    color: var(--accent-2);
+  }
+  .chip-tag {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .nav-row {
+    display: flex;
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1;
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-sub {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    flex: 0.55;
+  }
+
+  /* Result */
+  .tone-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 5px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+  }
+  .tone-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .tone-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .one-line-box {
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    user-select: all;
+  }
+  .one-line-box small {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .one-line-box p {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .resume-box {
+    background: var(--surface-2);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 16px;
+    user-select: all;
+    margin-bottom: 14px;
+  }
+  .resume-para {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .resume-para:last-child { margin-bottom: 0; }
+  .resume-para strong {
+    display: block;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+
+  .tip-copy {
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .btn-orange {
+    background: var(--accent-2);
+    color: #fff;
+  }
+
+  .footer-bar {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    padding: 0 4px;
+  }
+  .prompt-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="badge">🌱 미래인재교육원 · 4대 항목 + 한 줄 소개</div>
+    <h1>나만의 강점 자기소개서</h1>
+    <p>한 줄 소개부터 성장과정 · 성격 장단점 · 지원동기 · 입사 후 포부까지 한 번에 완성해요.</p>
+  </header>
+
+  <div class="stepper">
+    <div class="step-pill active" id="sp-1">1. 직무·한줄</div>
+    <div class="step-pill" id="sp-2">2. 성장과정</div>
+    <div class="step-pill" id="sp-3">3. 장·단점</div>
+    <div class="step-pill" id="sp-4">4. 완성</div>
+  </div>
+
+  <!-- STEP 1: NAME, ONE-LINER, JOB -->
+  <section id="step-1" class="card">
+    <h2 class="sec-title">1. 이름, 한 줄 소개, 지원 직무를 골라요</h2>
+    <p class="sec-sub">나를 대표하는 한 줄과 해보고 싶은 직무를 선택해 주세요.</p>
+
+    <label class="field-label" for="in-name">내 이름 (안 적어도 괜찮아요)</label>
+    <input type="text" id="in-name" placeholder="예: 김민수">
+
+    <label class="field-label">나를 표현하는 한 줄 소개 (하나 골라 주세요)</label>
+    <div class="chip-list" id="oneliner-list"></div>
+    <input type="text" id="in-custom-one" placeholder="직접 쓰고 싶으면 여기에 적어요 (선택)">
+
+    <label class="field-label">지원 직무 분야 고르기 (공단 적합직무 20종)</label>
+    <div class="cat-tabs" id="cat-tabs">
+      <button type="button" class="cat-btn active" data-cat="it">💻 IT·사무</button>
+      <button type="button" class="cat-btn" data-cat="care">🏥 의료·안전</button>
+      <button type="button" class="cat-btn" data-cat="service">🛒 매장·서비스</button>
+      <button type="button" class="cat-btn" data-cat="food">☕ 식음료·문화</button>
+    </div>
+
+    <div class="job-grid" id="job-grid"></div>
+    <div class="selected-banner" id="selected-job-banner">선택한 직무: 🏷️ AI 데이터 라벨러</div>
+
+    <label class="field-label" for="in-custom-job">목록에 없는 직무가 있다면 직접 써 주세요 (선택)</label>
+    <input type="text" id="in-custom-job" placeholder="예: 애견 돌봄 보조, 스포츠단 선수">
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-primary" id="to-step-2">다음: 성장과정 고르기 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: GROWTH -->
+  <section id="step-2" class="card hide">
+    <h2 class="sec-title">2. 성장과정을 골라요</h2>
+    <p class="sec-sub">자라면서 배운 점이나 학교·집에서의 경험을 <strong>1개 ~ 2개</strong> 눌러 주세요.</p>
+    <div class="chip-list" id="exp-list"></div>
+
+    <label class="field-label" for="in-extra">더 적고 싶은 경험이 있다면 한 줄 써 주세요 (선택)</label>
+    <input type="text" id="in-extra" placeholder="예: 학교 축제 때 음료 만드는 걸 도와줬어요">
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-sub" id="back-1">← 이전</button>
+      <button type="button" class="btn btn-primary" id="to-step-3">다음: 성격 장·단점 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: PROS & CONS -->
+  <section id="step-3" class="card hide">
+    <h2 class="sec-title">3. 성격의 장점과 단점을 골라요</h2>
+    <p class="sec-sub">장점은 <strong>2개</strong>, 보완하려고 노력하는 단점은 <strong>1개</strong> 골라 주세요.</p>
+
+    <div class="sub-block-title">👍 나의 장점 (2개까지 선택)</div>
+    <div class="chip-list" id="strength-list"></div>
+
+    <div class="sub-block-title">🌱 나의 단점과 고치려는 노력 (1개 선택)</div>
+    <div class="chip-list" id="weak-list"></div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-sub" id="back-2">← 이전</button>
+      <button type="button" class="btn btn-primary" id="to-step-4">자기소개서 완성하기 ✨</button>
+    </div>
+  </section>
+
+    <!-- STEP 4: RESULT -->
+  <section id="step-4" class="card hide">
+    <h2 class="sec-title">🎉 나만의 자기소개서가 완성됐어요!</h2>
+    <p class="sec-sub">한 줄 소개 + 성장과정 · 성격 장단점 · 지원동기 · 입사 후 포부까지 한 번에 정리했어요.</p>
+
+    <div class="one-line-box" id="oneline-output"></div>
+    <div class="resume-box" id="resume-output"></div>
+    <div class="tip-copy">👆 위 글 상자를 길게 누르면 전체 복사해서 바로 붙일 수 있어요.</div>
+
+    <div class="btn-stack">
+      <button type="button" class="btn btn-orange" id="btn-save-img">🖼️ 내 강점 자소서 이미지로 저장</button>
+      <div class="nav-row" style="margin-top:0;">
+        <button type="button" class="btn btn-sub" id="back-3">← 다시 고르기</button>
+        <button type="button" class="btn btn-primary" id="btn-reset">🔄 처음부터 새로 쓰기</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <span>미래인재교육원 · 장애학생 강점 코칭</span>
+    <span>© 미래인재교육원</span>
+  </footer>
+</div>
+
+<canvas id="res-canvas" width="940" height="1480" style="display:none;"></canvas>
+
+<script>
+const ONE_LINERS = [
+  { id: "diligent", label: "⏰ 시간 약속을 꼭 지키는 성실한 사람", f: "매일 약속한 시간을 지키며 맡은 일을 끝까지 해내는 성실한 지원자", h: "매일 약속한 시간을 지키고 맡은 일을 끝까지 해내는 성실한 사람" },
+  { id: "tidy", label: "✨ 주변을 깔끔하게 정리하는 꼼꼼한 사람", f: "작은 부분도 놓치지 않고 주변을 깔끔하게 정돈하는 꼼꼼한 지원자", h: "작은 부분도 놓치지 않고 주변을 깔끔하게 정리하는 꼼꼼한 사람" },
+  { id: "bright", label: "😊 먼저 웃으며 인사하는 밝은 에너지", f: "밝은 미소와 인사로 일터의 분위기를 따뜻하게 만드는 지원자", h: "밝은 미소와 인사로 일터 분위기를 따뜻하게 만드는 사람" },
+  { id: "learner", label: "📝 알려주신 걸 잘 적고 금방 익히는 사람", f: "선배의 가르침을 차분히 메모하고 성실히 익히는 배우는 자세가 강점인 지원자", h: "알려주신 내용을 잘 메모하고 차분히 익히는 배우는 자세가 좋은 사람" },
+  { id: "steady", label: "🐢 느리지만 실수 없이 차분히 해내는 사람", f: "서두르지 않고 정해진 순서를 끝까지 지켜 정확하게 일하는 지원자", h: "서두르지 않고 정해진 순서를 지켜 정확하게 해내는 차분한 사람" }
+];
+
+const JOBS = [
+  { id: "datalabel", cat: "it", emoji: "🏷️", name: "AI 데이터 라벨러", desc: "사진·글 분류, AI 학습",
+    motiveF: "사진이나 문서를 기준에 맞게 정확히 분류하여 인공지능 기술을 돕는 데이터 라벨러 직무에 매력을 느껴 지원했습니다.",
+    motiveH: "사진이나 글을 기준에 맞게 차근차근 분류해서 AI를 돕는 데이터 라벨러 일을 꼭 해보고 싶어요.",
+    promiseF: "입사 후에는 높은 집중력과 꼼꼼함을 바탕으로 한 건 한 건 정확한 데이터를 만드는 믿음직한 직원이 되겠습니다.",
+    promiseH: "입사 후에는 차분한 집중력과 꼼꼼함으로 정확한 데이터를 만드는 성실한 직원이 될게요." },
+  { id: "office", cat: "it", emoji: "🗂️", name: "스마트 사무행정", desc: "서류 정리, 스캔, 입력",
+    motiveF: "서류와 자료를 규칙에 맞게 정돈하고 팀원들의 업무가 막히지 않게 돕는 일에 자신이 있어 지원했습니다.",
+    motiveH: "서류와 자료를 규칙에 맞게 정돈하고 함께 일하는 분들을 돕는 일에 자신이 있어서 지원했어요.",
+    promiseF: "입사 후에는 지시해 주신 내용을 메모하며 정확하게 처리하고, 늘 책임감을 가지고 일하는 든든한 동료가 되겠습니다.",
+    promiseH: "입사 후에는 알려주신 내용을 잘 메모해서 정확하게 일하고 끝까지 책임지는 동료가 될게요." },
+  { id: "library", cat: "it", emoji: "📚", name: "도서관 사서 보조", desc: "책 정리, 대출·반납 보조",
+    motiveF: "책을 제자리에 가지런히 정리하고 이용하는 분들이 원하는 책을 쉽게 찾도록 돕고 싶어 지원했습니다.",
+    motiveH: "책을 제자리에 가지런히 정리하고 사람들이 원하는 책을 쉽게 찾도록 도와주고 싶어요.",
+    promiseF: "입사 후에는 차분한 태도로 서가 정리와 도서 관리를 꼼꼼히 해내며 모두가 편히 찾는 도서관을 만들겠습니다.",
+    promiseH: "입사 후에는 조용하고 차분하게 책 정리를 꼼꼼히 해서 모두가 편히 찾는 도서관을 만들게요." },
+  { id: "voice", cat: "it", emoji: "🎙️", name: "음성·정보 전달사", desc: "안내 방송, 자료 전자화",
+    motiveF: "필요한 정보를 또렷하게 정리하고 사람들에게 알기 쉽게 전달하는 일에 보람을 느껴 지원했습니다.",
+    motiveH: "필요한 정보를 알기 쉽게 정리하고 사람들에게 정확하게 전하는 일이 즐거워서 지원했어요.",
+    promiseF: "입사 후에는 정확한 확인과 성실한 태도로 누구나 믿고 들을 수 있는 정보를 전하는 직원이 되겠습니다.",
+    promiseH: "입사 후에는 꼼꼼히 확인하고 성실하게 일해서 모두가 믿고 볼 수 있는 정보를 전할게요." },
+  { id: "illust", cat: "it", emoji: "🎨", name: "삽화·콘텐츠 디자인", desc: "그림 그리기, 자료 제작",
+    motiveF: "그림과 디자인으로 이야기를 보기 좋게 표현하는 일이 즐거워 삽화·콘텐츠 디자인 직무에 지원했습니다.",
+    motiveH: "그림과 디자인으로 재미있는 이야기를 보기 좋게 표현하는 일이 좋아서 지원했어요.",
+    promiseF: "입사 후에는 저만의 섬세한 감각과 꾸준함으로 보는 사람의 마음을 따뜻하게 만드는 작품을 만들겠습니다.",
+    promiseH: "입사 후에는 저만의 감각과 꾸준한 노력으로 보는 분들이 기분 좋아지는 그림을 만들게요." },
+
+  { id: "hospital", cat: "care", emoji: "🏥", name: "병원·검진 보조원", desc: "물품 보급, 안내, 정리",
+    motiveF: "병원에 오시는 분들과 의료진의 손발이 되어 따뜻한 도움을 드리고 싶어 병원 보조원 직무에 지원했습니다.",
+    motiveH: "병원에 오시는 분들과 선생님들을 도와 따뜻한 힘을 보태고 싶어서 지원했어요.",
+    promiseF: "입사 후에는 위생과 안전 규칙을 철저히 지키고, 밝은 인사로 환자와 보호자분께 편안함을 드리는 직원이 되겠습니다.",
+    promiseH: "입사 후에는 위생과 안전을 꼭 지키면서 밝은 인사로 환자분들께 편안함을 드릴게요." },
+  { id: "wheel", cat: "care", emoji: "🦽", name: "휠마스터(휠체어 관리)", desc: "휠체어 세척, 안전 점검",
+    motiveF: "휠체어를 깨끗이 세척하고 안전하게 정비하여 이동이 불편한 분들을 돕고 싶어 지원했습니다.",
+    motiveH: "휠체어를 깨끗하게 닦고 안전하게 점검해서 꼭 필요한 분들께 도움을 드리고 싶어요.",
+    promiseF: "입사 후에는 내 가족이 탄다는 마음으로 바퀴와 부품을 꼼꼼히 살피며 늘 안전한 상태를 유지하겠습니다.",
+    promiseH: "입사 후에는 내 가족이 탄다는 마음으로 꼼꼼히 살피고 늘 깨끗하고 안전하게 관리할게요." },
+  { id: "cleanroom", cat: "care", emoji: "🥼", name: "방진복 세정·관리원", desc: "작업복 세탁, 분류, 검수",
+    motiveF: "작업복과 보호구를 순서에 맞게 깨끗이 세정하고 정돈하여 현장의 안전을 뒷받침하고 싶어 지원했습니다.",
+    motiveH: "작업복을 순서에 맞게 깨끗이 관리하고 정리해서 일터의 안전을 돕고 싶어서 지원했어요.",
+    promiseF: "입사 후에는 정해진 위생 절차를 빈틈없이 지키며 동료들이 안심하고 입을 수 있도록 성실히 일하겠습니다.",
+    promiseH: "입사 후에는 정해진 순서를 잘 지키면서 동료들이 안심하고 입을 수 있게 꼼꼼히 일할게요." },
+  { id: "safety", cat: "care", emoji: "🧯", name: "소방안전 파트너스", desc: "소화기·안전시설 점검",
+    motiveF: "사업장 안의 소화기와 안전 장비를 정기적으로 살피며 모두의 안전을 지키는 일에 책임감을 느껴 지원했습니다.",
+    motiveH: "일터 안의 소화기와 안전 시설을 꼼꼼히 살펴서 모두의 안전을 지키는 일을 하고 싶어요.",
+    promiseF: "입사 후에는 작은 위험 요소도 지나치지 않는 눈썰미로, 안전하고 안심할 수 있는 일터를 만드는 데 힘쓰겠습니다.",
+    promiseH: "입사 후에는 작은 부분도 놓치지 않고 꼼꼼히 살펴서 모두가 안심하는 일터를 만들게요." },
+  { id: "medcraft", cat: "care", emoji: "🦷", name: "의료기기·공예 제작 보조", desc: "소형 부품 조립, 포장",
+    motiveF: "손끝으로 정밀한 물건이나 공예품을 차분하게 만들고 다듬는 일에 자신이 있어 지원했습니다.",
+    motiveH: "손으로 섬세한 물건이나 공예품을 차분하게 만들고 다듬는 일이 재미있어서 지원했어요.",
+    promiseF: "입사 후에는 서두르지 않고 정성을 다해 작업하며 높은 완성도로 신뢰받는 직원이 되겠습니다.",
+    promiseH: "입사 후에는 서두르지 않고 정성을 다해 꼼꼼하게 만들어서 믿음을 주는 직원이 될게요." },
+
+  { id: "store", cat: "service", emoji: "🏪", name: "편의점·마트 스태프", desc: "상품 진열, 유통기한 확인",
+    motiveF: "상품을 보기 좋게 줄 맞춰 진열하고 매장을 깔끔하게 가꾸는 일이 즐거워 지원했습니다.",
+    motiveH: "물건을 보기 좋게 줄 맞춰 진열하고 매장을 깨끗하게 꾸미는 일이 즐거워서 지원했어요.",
+    promiseF: "입사 후에는 부지런히 움직이며 상품 정리와 유통기한 확인을 철저히 해 손님이 믿고 쇼핑할 수 있게 돕겠습니다.",
+    promiseH: "입사 후에는 부지런히 움직이면서 상품 정리와 날짜 확인을 잘해서 손님이 편하게 쇼핑하도록 도울게요." },
+  { id: "apparel", cat: "service", emoji: "👕", name: "의류매장 정리원", desc: "옷 개기, 행거 정리, 분류",
+    motiveF: "옷을 사이즈와 색깔별로 가지런히 정리해 손님이 보기 편한 매장을 만드는 일이 즐거워 지원했습니다.",
+    motiveH: "옷을 예쁘게 개고 색깔별로 정리해서 손님이 기분 좋게 구경할 수 있게 돕고 싶어요.",
+    promiseF: "입사 후에는 늘 단정하고 성실한 태도로 매장 정돈에 힘쓰며 활기찬 매장 분위기를 만드는 데 보탬이 되겠습니다.",
+    promiseH: "입사 후에는 늘 깔끔하고 성실하게 옷을 정리해서 기분 좋은 매장을 만드는 데 힘을 보탤게요." },
+  { id: "logistics", cat: "service", emoji: "📦", name: "온라인 패커(물류·포장)", desc: "물건 분류, 상자 포장",
+    motiveF: "물건의 수량과 상태를 정확히 확인하고 안전하게 포장해 보내는 일에 흥미가 있어 지원했습니다.",
+    motiveH: "물건의 개수와 상태를 정확히 확인하고 예쁘고 안전하게 포장하는 일이 재미있어서 지원했어요.",
+    promiseF: "입사 후에는 작은 부분도 놓치지 않고 꼼꼼히 살피며 정해진 시간 안에 안전하게 작업을 마치는 직원이 되겠습니다.",
+    promiseH: "입사 후에는 작은 부분도 놓치지 않고 꼼꼼하게 확인하면서 안전하게 일을 마칠게요." },
+  { id: "mobility", cat: "service", emoji: "🛴", name: "공유모빌리티 안전관리원", desc: "킥보드·자전거 정돈, 점검",
+    motiveF: "거리의 공유 킥보드와 자전거를 안전 구역에 바르게 세우고 점검해 시민들의 안전을 돕고 싶어 지원했습니다.",
+    motiveH: "거리에 있는 공유 킥보드와 자전거를 바르게 세우고 살피는 일을 해보고 싶어서 지원했어요.",
+    promiseF: "입사 후에는 몸을 움직이며 책임감 있게 현장을 살피고 모두가 안전하게 거리를 다닐 수 있도록 성실히 일하겠습니다.",
+    promiseH: "입사 후에는 부지런히 현장을 살피고 바르게 정리해서 모두가 안전하게 다니도록 도울게요." },
+  { id: "clean", cat: "service", emoji: "✨", name: "호텔·클린마스터", desc: "객실 정돈, 공간 미화",
+    motiveF: "어수선한 공간을 반짝반짝 깨끗하게 가꾸어 이용하는 분들에게 상쾌한 기분을 선물하고 싶어 지원했습니다.",
+    motiveH: "공간을 반짝반짝 깨끗하게 정리해서 오시는 분들께 기분 좋은 하루를 선물하고 싶어요.",
+    promiseF: "입사 후에는 눈에 잘 보이지 않는 곳까지 정성을 다해 청소하고 정돈하는 성실한 클린마스터가 되겠습니다.",
+    promiseH: "입사 후에는 보이지 않는 곳까지 꼼꼼하고 성실하게 정리해서 쾌적한 공간을 만들게요." },
+
+  { id: "barista", cat: "food", emoji: "☕", name: "바리스타 · 티마스터", desc: "음료 만들기, 매장 정리",
+    motiveF: "손님에게 따뜻한 음료와 미소를 전하는 일이 좋아서 바리스타·카페 보조 직무에 지원했습니다.",
+    motiveH: "손님에게 따뜻한 음료와 미소를 전하는 일이 좋아서 바리스타·카페 보조 일을 꼭 해보고 싶어요.",
+    promiseF: "입사 후에는 위생과 순서를 꼼꼼히 지키며 손님과 동료 모두가 기분 좋게 찾는 카페를 만드는 데 힘을 보태겠습니다.",
+    promiseH: "입사 후에는 위생과 순서를 잘 지키면서 손님과 동료 모두가 기분 좋게 찾는 카페를 만들고 싶어요." },
+  { id: "bakery", cat: "food", emoji: "🥐", name: "제과 · 제빵 보조", desc: "반죽, 포장, 베이커리 정돈",
+    motiveF: "정성을 담아 맛있는 빵과 과자를 만들고 깔끔하게 포장하는 일에 보람을 느껴 지원했습니다.",
+    motiveH: "정성을 담아 맛있는 빵과 과자를 만들고 깔끔하게 포장하는 일이 즐거워서 지원했어요.",
+    promiseF: "입사 후에는 재료를 소중히 다루고 작업장 정리를 철저히 하며 믿고 먹을 수 있는 제품을 만드는 직원이 되겠습니다.",
+    promiseH: "입사 후에는 재료를 소중히 다루고 작업장을 깨끗하게 정리하면서 성실하게 일할게요." },
+  { id: "kitchen", cat: "food", emoji: "🍳", name: "조리 · 주방 보조", desc: "재료 손질, 설거지, 배식",
+    motiveF: "깨끗한 주방에서 식재료를 정성껏 다듬고 맛있는 식사를 준비하는 데 힘을 보태고 싶어 지원했습니다.",
+    motiveH: "깨끗한 주방에서 재료를 정성껏 다듬고 맛있는 식사를 준비하는 걸 돕고 싶어서 지원했어요.",
+    promiseF: "입사 후에는 안전 수칙과 위생을 가장 먼저 생각하며 부지런하고 성실한 태도로 주방의 든든한 일원이 되겠습니다.",
+    promiseH: "입사 후에는 안전과 위생을 가장 먼저 지키면서 부지런하고 성실하게 주방 일을 도울게요." },
+  { id: "garden", cat: "food", emoji: "🌱", name: "원예·새싹재배사", desc: "식물 돌보기, 스마트팜 관리",
+    motiveF: "식물과 새싹을 정성껏 키우고 주변 환경을 쾌적하게 가꾸는 일에서 큰 뿌듯함을 느껴 지원했습니다.",
+    motiveH: "식물과 새싹을 정성껏 키우고 가꾸는 일에서 큰 뿌듯함을 느껴서 지원했어요.",
+    promiseF: "입사 후에는 매일 꾸준한 손길로 식물을 돌보며 정직한 땀방울로 건강한 결과를 만들어 내겠습니다.",
+    promiseH: "입사 후에는 매일 꾸준히 식물을 돌보면서 정성껏 건강한 결과를 만들어 낼게요." },
+  { id: "sports", cat: "food", emoji: "⚽", name: "생활체육·문화 캐스터", desc: "체육 보조, 행사 안내",
+    motiveF: "사람들과 함께 몸을 움직이거나 즐거운 문화·여가 공간에서 에너지를 나누고 싶어 지원했습니다.",
+    motiveH: "사람들과 함께 몸을 움직이고 즐거운 공간에서 밝은 에너지를 나누고 싶어서 지원했어요.",
+    promiseF: "입사 후에는 활기차고 예의 바른 모습으로 방문객과 참여자 모두가 웃을 수 있도록 최선을 다하겠습니다.",
+    promiseH: "입사 후에는 활기차고 예의 바른 태도로 모두가 즐겁게 참여할 수 있도록 열심히 도울게요." }
+];
+
+const EXPS = [
+  { id: "home", label: "🏠 집에서 부모님 돕고 정리하며 자랐어요", f: "어릴 적부터 가정에서 스스로 방을 정리하고 부모님의 심부름과 설거지를 도우며 부지런함과 책임감을 배웠습니다", h: "어릴 때부터 집에서 스스로 정리하고 부모님 심부름을 도우면서 부지런함과 책임감을 배웠어요" },
+  { id: "school_cafe", label: "🏫 학교 실습·교내 카페/매점 활동을 했어요", f: "학교에서는 교내 카페와 매점 실습 활동에 꾸준히 참여하며 손님 응대와 작업 순서를 몸에 익혔습니다", h: "학교에서는 교내 카페와 매점 실습 활동에 꾸준히 참여하면서 손님 응대와 일하는 순서를 익혔어요" },
+  { id: "helper", label: "📚 도서관 도우미·학급 일로 친구들을 도왔어요", f: "학창 시절 도서관 도우미와 학급 봉사를 맡아 친구들과 선생님을 도우며 배려하는 마음을 길렀습니다", h: "학교에서 도서관 도우미와 반 일을 맡아 친구들과 선생님을 도우면서 배려하는 마음을 키웠어요" },
+  { id: "training", label: "🛠️ 직업훈련·맞춤훈련에 성실히 참여했어요", f: "졸업을 앞두고 직업 체험과 맞춤훈련 과정에 성실히 참여하며 실제 일터에서 지켜야 할 예절과 안전을 익혔습니다", h: "직업 체험과 맞춤훈련에 열심히 참여하면서 실제 일터에서 지켜야 할 예절과 안전을 배웠어요" },
+  { id: "craft", label: "✂️ 만들기·포장·분류 활동을 꾸준히 해왔어요", f: "평소 손으로 물건을 만들고 규칙에 따라 분류하는 활동을 꾸준히 즐기며 차분한 집중력을 키워 왔습니다", h: "평소 손으로 만들고 물건을 규칙대로 나누는 활동을 꾸준히 하면서 집중력을 키워 왔어요" }
+];
+
+const STRENGTHS = [
+  { id: "time", label: "⏰ 시간 약속을 잘 지켜요", f: "정해진 출근 시간과 약속을 반드시 지키는 성실함", h: "정해진 시간과 약속을 꼭 지키는 성실한 모습" },
+  { id: "tidy", label: "🧹 정리정돈을 꼼꼼히 해요", f: "주변과 물건을 규칙에 맞게 깔끔하게 정돈하는 습관", h: "주변과 물건을 규칙에 맞게 깨끗이 정리하는 습관" },
+  { id: "smile", label: "😊 밝게 웃으며 인사 잘해요", f: "만나는 사람에게 먼저 밝게 인사하는 따뜻한 태도", h: "만나는 분들께 먼저 밝게 웃으며 인사하는 태도" },
+  { id: "focus", label: "🎯 시작한 일은 끝까지 해요", f: "한 번 맡은 일은 중간에 포기하지 않고 끝까지 해내는 끈기", h: "한 번 맡은 일은 끝까지 마무리하는 끈기" },
+  { id: "team", label: "🤝 동료와 사이좋게 지내요", f: "함께 일하는 동료의 이야기를 잘 듣고 어울리는 협동심", h: "함께 일하는 분들과 사이좋게 어울리는 마음" },
+  { id: "hand", label: "🖐️ 손으로 만들고 다루는 걸 좋아해요", f: "손을 움직여 물건을 만들고 다루는 섬세한 손재주", h: "손을 움직여 물건을 만들고 다루는 재주" },
+  { id: "detail", label: "👀 작은 실수나 다른 점을 잘 찾아요", f: "작은 부분이나 틀린 곳을 빠르게 찾아내는 관찰력", h: "작은 부분이나 다른 점을 금세 찾아내는 눈썰미" },
+  { id: "rule", label: "👂 알려주신 순서를 잘 기억해요", f: "선생님이나 선배가 알려주신 순서를 차분히 기억하고 따르는 힘", h: "알려주신 순서를 잘 기억해서 그대로 따르는 힘" }
+];
+
+const WEAKNESSES = [
+  { id: "slow", label: "🐢 처음엔 조금 느리지만, 메모하며 정확히 익혀요", f: "새로운 일을 익힐 때 속도가 조금 느린 편이지만, 순서를 메모해 두고 반복 연습하며 실수 없이 해내려고 노력하고 있습니다." },
+  { id: "shy", label: "🙈 처음엔 낯을 가리지만, 먼저 웃으며 인사해요", f: "낯선 환경에서는 처음에 수줍어하는 편이지만, 먼저 밝게 웃으며 인사를 건네고 동료들과 금방 가까워지려 노력합니다." },
+  { id: "nervous", label: "💓 긴장을 잘 하지만, 심호흡하고 체크리스트로 확인해요", f: "중요한 일 앞에서 긴장을 많이 하는 편이지만, 깊게 숨을 고르고 체크리스트를 확인하며 차분하게 해결하고 있습니다." },
+  { id: "perfect", label: "🔍 너무 꼼꼼해서 시간이 걸리지만, 시계를 보며 맞춰요", f: "작은 부분까지 신경 쓰느라 시간이 더 걸릴 때가 있어, 정해진 마감 시간을 미리 확인하며 속도를 맞추려 노력하고 있습니다." },
+  { id: "talk", label: "🗣️ 말주변이 부족하지만, 행동과 메모로 정확히 소통해요", f: "말로 길게 설명하는 데에는 서툰 편이지만, 상대방의 말을 끝까지 잘 듣고 필요한 내용은 메모하며 성실히 소통하려 노력합니다." },
+  { id: "change", label: "🔄 갑작스러운 변화가 어색하지만, 미리 확인하고 준비해요", f: "예정된 계획이 갑자기 바뀌면 당황할 때가 있지만, 미리 일정을 확인하고 선생님이나 선배에게 물어보며 차분히 적응하고 있습니다." },
+  { id: "yesman", label: "🙋 부탁을 거절 못 하지만, 할 수 있는 일부터 순서대로 해요", f: "다른 사람의 부탁을 거절하지 못해 한꺼번에 일을 맡을 때가 있어, 해야 할 일의 순서를 적어 하나씩 끝내는 습관을 들이고 있습니다." },
+  { id: "noise", label: "🎧 주변이 시끄러우면 흔들리지만, 눈앞의 일에 집중해요", f: "주변이 소란스러우면 집중이 흐트러질 때가 있지만, 맡은 작업 순서에 마음을 모으고 끝까지 마무리하려 노력하고 있습니다." }
+];
+
+let state = {
+  step: 1,
+  cat: "it",
+  name: "",
+  oneLinerId: "diligent",
+  customOne: "",
+  jobId: "datalabel",
+  customJob: "",
+  expIds: ["home", "school_cafe"],
+  extra: "",
+  strengthIds: ["time", "tidy"],
+  weakId: "slow"
+};
+
+try {
+  const saved = localStorage.getItem("strength_resume_v3");
+  if (saved) state = { ...state, ...JSON.parse(saved) };
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem("strength_resume_v3", JSON.stringify(state)); } catch (e) {}
+}
+
+function goStep(n) {
+  state.step = n;
+  saveState();
+  [1, 2, 3, 4].forEach(i => {
+    document.getElementById("step-" + i).classList.toggle("hide", i !== n);
+    const pill = document.getElementById("sp-" + i);
+    pill.classList.toggle("active", i === n);
+    pill.classList.toggle("done", i < n);
+  });
+  if (n === 4) renderResume();
+}
+
+function renderOneLiners() {
+  const list = document.getElementById("oneliner-list");
+  list.innerHTML = "";
+  ONE_LINERS.forEach(o => {
+    const sel = !state.customOne.trim() && state.oneLinerId === o.id;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chip-btn ${sel ? "selected" : ""}`;
+    btn.innerHTML = `<span>${o.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+    btn.addEventListener("click", () => {
+      state.oneLinerId = o.id;
+      state.customOne = "";
+      document.getElementById("in-custom-one").value = "";
+      saveState();
+      renderOneLiners();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function renderCatTabs() {
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === state.cat);
+  });
+}
+
+function updateSelectedBanner() {
+  const j = JOBS.find(x => x.id === state.jobId) || JOBS[0];
+  const custom = state.customJob.trim();
+  document.getElementById("selected-job-banner").textContent = custom
+    ? `선택한 직무: ✏️ ${custom} (직접 입력)`
+    : `선택한 직무: ${j.emoji} ${j.name}`;
+}
+
+function renderJobs() {
+  const grid = document.getElementById("job-grid");
+  grid.innerHTML = "";
+  JOBS.filter(j => j.cat === state.cat).forEach(j => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `choice-card ${!state.customJob.trim() && state.jobId === j.id ? "selected" : ""}`;
+    btn.innerHTML = `<span class="choice-emoji">${j.emoji}</span><span class="choice-name">${j.name}</span><span class="choice-desc">${j.desc}</span>`;
+    btn.addEventListener("click", () => {
+      state.jobId = j.id;
+      state.customJob = "";
+      document.getElementById("in-custom-job").value = "";
+      saveState();
+      renderJobs();
+      updateSelectedBanner();
+    });
+    grid.appendChild(btn);
+  });
+  updateSelectedBanner();
+}
+
+document.querySelectorAll(".cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.cat = btn.dataset.cat;
+    saveState();
+    renderCatTabs();
+    renderJobs();
+  });
+});
+
+function renderExps() {
+  const list = document.getElementById("exp-list");
+  list.innerHTML = "";
+  EXPS.forEach(x => {
+    const sel = state.expIds.includes(x.id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chip-btn ${sel ? "selected" : ""}`;
+    btn.innerHTML = `<span>${x.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+    btn.addEventListener("click", () => {
+      if (sel) {
+        if (state.expIds.length > 1) state.expIds = state.expIds.filter(k => k !== x.id);
+      } else {
+        if (state.expIds.length >= 2) state.expIds.shift();
+        state.expIds.push(x.id);
+      }
+      saveState();
+      renderExps();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function renderStrengths() {
+  const list = document.getElementById("strength-list");
+  list.innerHTML = "";
+  STRENGTHS.forEach(s => {
+    const sel = state.strengthIds.includes(s.id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chip-btn ${sel ? "selected" : ""}`;
+    btn.innerHTML = `<span>${s.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+    btn.addEventListener("click", () => {
+      if (sel) {
+        if (state.strengthIds.length > 1) state.strengthIds = state.strengthIds.filter(x => x !== s.id);
+      } else {
+        if (state.strengthIds.length >= 2) state.strengthIds.shift();
+        state.strengthIds.push(s.id);
+      }
+      saveState();
+      renderStrengths();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function renderWeaknesses() {
+  const list = document.getElementById("weak-list");
+  list.innerHTML = "";
+  WEAKNESSES.forEach(w => {
+    const sel = state.weakId === w.id;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chip-btn weak ${sel ? "selected" : ""}`;
+    btn.innerHTML = `<span>${w.label}</span><span class="chip-tag">${sel ? "✓ 선택됨" : ""}</span>`;
+    btn.addEventListener("click", () => {
+      state.weakId = w.id;
+      saveState();
+      renderWeaknesses();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function buildText() {
+  const customJob = state.customJob.trim();
+  const baseJob = JOBS.find(j => j.id === state.jobId) || JOBS[0];
+  const job = customJob
+    ? {
+        emoji: "✏️",
+        name: customJob,
+        motiveF: `제가 평소에 관심을 가지고 준비해 온 ${customJob} 분야에 꼭 도전하고 싶어 지원했습니다.`,
+        motiveH: `제가 평소에 관심을 가지고 준비해 온 ${customJob} 일을 꼭 해보고 싶어서 지원했어요.`,
+        promiseF: `입사 후에는 배우는 자세와 성실함으로 ${customJob} 업무를 빠르게 익히고 꼭 필요한 동료가 되겠습니다.`,
+        promiseH: `입사 후에는 열심히 배우고 성실하게 일해서 ${customJob} 업무에 꼭 필요한 동료가 될게요.`
+      }
+    : baseJob;
+
+  const name = state.name.trim();
+  const customOne = state.customOne.trim();
+  const oneObj = ONE_LINERS.find(o => o.id === state.oneLinerId) || ONE_LINERS[0];
+
+  const oneLine = customOne
+    ? customOne
+    : `"저는 ${oneObj.f}${name ? " " + name + "입니다" : "입니다"}."`;
+
+  const exps = EXPS.filter(e => state.expIds.includes(e.id));
+  const extra = state.extra.trim();
+  const extraLine = extra
+    ? ` 특히 "${extra}" 경험을 통해 일하는 보람과 즐거움을 크게 느꼈습니다.`
+    : "";
+  const pGrowth = exps.map(e => e.f).join(". ") + "." + extraLine;
+
+  const strs = STRENGTHS.filter(s => state.strengthIds.includes(s.id));
+  const weakObj = WEAKNESSES.find(w => w.id === state.weakId) || WEAKNESSES[0];
+  const strJoined = strs.map(s => s.f).join(", 그리고 ");
+  const pPersonality = `저의 장점은 ${strJoined}입니다. 반면 ${weakObj.f}`;
+
+  const pMotive = job.motiveF;
+  const pPromise = job.promiseF;
+
+  return { job, oneLine, pGrowth, pPersonality, pMotive, pPromise };
+}
+
+function renderResume() {
+  const { oneLine, pGrowth, pPersonality, pMotive, pPromise } = buildText();
+  document.getElementById("oneline-output").innerHTML = `
+    <small>✨ 나를 표현하는 한 줄 소개</small>
+    <p>${oneLine}</p>
+  `;
+  document.getElementById("resume-output").innerHTML = `
+    <p class="resume-para"><strong>1. 성장과정</strong>${pGrowth}</p>
+    <p class="resume-para"><strong>2. 성격의 장·단점</strong>${pPersonality}</p>
+    <p class="resume-para"><strong>3. 지원동기</strong>${pMotive}</p>
+    <p class="resume-para"><strong>4. 입사 후 포부</strong>${pPromise}</p>
+  `;
+}
+
+document.getElementById("in-name").value = state.name;
+document.getElementById("in-custom-one").value = state.customOne;
+document.getElementById("in-custom-job").value = state.customJob;
+document.getElementById("in-extra").value = state.extra;
+
+document.getElementById("in-name").addEventListener("input", e => { state.name = e.target.value; saveState(); });
+document.getElementById("in-custom-one").addEventListener("input", e => {
+  state.customOne = e.target.value;
+  saveState();
+  renderOneLiners();
+});
+document.getElementById("in-custom-job").addEventListener("input", e => {
+  state.customJob = e.target.value;
+  saveState();
+  renderJobs();
+});
+document.getElementById("in-extra").addEventListener("input", e => { state.extra = e.target.value; saveState(); });
+
+document.getElementById("to-step-2").addEventListener("click", () => goStep(2));
+document.getElementById("back-1").addEventListener("click", () => goStep(1));
+document.getElementById("to-step-3").addEventListener("click", () => goStep(3));
+document.getElementById("back-2").addEventListener("click", () => goStep(2));
+document.getElementById("to-step-4").addEventListener("click", () => goStep(4));
+document.getElementById("back-3").addEventListener("click", () => goStep(3));
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  state = { step: 1, cat: "it", name: "", oneLinerId: "diligent", customOne: "", jobId: "datalabel", customJob: "", expIds: ["home", "school_cafe"], extra: "", strengthIds: ["time", "tidy"], weakId: "slow" };
+  document.getElementById("in-name").value = "";
+  document.getElementById("in-custom-one").value = "";
+  document.getElementById("in-custom-job").value = "";
+  document.getElementById("in-extra").value = "";
+  saveState();
+  renderOneLiners(); renderCatTabs(); renderJobs(); renderExps(); renderStrengths(); renderWeaknesses();
+  goStep(1);
+});
+
+document.getElementById("btn-save-img").addEventListener("click", () => {
+  const { job, oneLine, pGrowth, pPersonality, pMotive, pPromise } = buildText();
+  const c = document.getElementById("res-canvas");
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#f6f8f5";
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = "#2b7a4b";
+  ctx.fillRect(0, 0, c.width, 20);
+
+  ctx.fillStyle = "#2b7a4b";
+  ctx.font = "bold 24px Pretendard, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("나만의 강점 자기소개서 · 미래인재교육원", c.width / 2, 74);
+
+  ctx.fillStyle = "#1b241d";
+  ctx.font = "bold 36px Pretendard, sans-serif";
+  ctx.fillText(`${job.emoji} ${job.name}`, c.width / 2, 126);
+
+  // One-liner box
+  ctx.fillStyle = "#e6f2eb";
+  ctx.fillRect(60, 154, c.width - 120, 94);
+  ctx.strokeStyle = "#2b7a4b";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(60, 154, c.width - 120, 94);
+
+  function wrap(text, x, y, maxW, lh) {
+    let line = "";
+    for (let i = 0; i < text.length; i++) {
+      const t = line + text[i];
+      if (ctx.measureText(t).width > maxW && i > 0) {
+        ctx.fillText(line, x, y);
+        line = text[i];
+        y += lh;
+      } else line = t;
+    }
+    ctx.fillText(line, x, y);
+    return y + lh;
+  }
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#1b241d";
+  ctx.font = "bold 23px Pretendard, sans-serif";
+  wrap(oneLine, c.width / 2, 196, c.width - 170, 32);
+
+  // Main 4 sections box
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(60, 268, c.width - 120, 1120);
+  ctx.strokeStyle = "#d9e3da";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(60, 268, c.width - 120, 1120);
+
+  ctx.textAlign = "left";
+  let y = 326;
+  [
+    ["1. 성장과정", pGrowth],
+    ["2. 성격의 장·단점", pPersonality],
+    ["3. 지원동기", pMotive],
+    ["4. 입사 후 포부", pPromise]
+  ].forEach(([head, body]) => {
+    ctx.fillStyle = "#2b7a4b";
+    ctx.font = "bold 23px Pretendard, sans-serif";
+    ctx.fillText(head, 102, y);
+    y += 38;
+    ctx.fillStyle = "#1b241d";
+    ctx.font = "21.5px Pretendard, sans-serif";
+    y = wrap(body, 102, y, c.width - 204, 33) + 28;
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#58665b";
+  ctx.font = "21px Pretendard, sans-serif";
+  ctx.fillText("내 강점으로 당당하게! · 미래인재교육원", c.width / 2, 1438);
+
+  const a = document.createElement("a");
+  a.download = "strength-resume.png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+});
+
+renderOneLiners();
+renderCatTabs();
+renderJobs();
+renderExps();
+renderStrengths();
+renderWeaknesses();
+goStep(state.step);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

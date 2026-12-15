@@ -1,0 +1,17 @@
+{
+  "name": "나만의 강점 자기소개서",
+  "short_name": "강점 자소서",
+  "description": "한 줄 소개부터 성장과정·성격 장단점·지원동기·입사 후 포부까지 한 번에 완성하는 자기소개서 앱",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8f5",
+  "theme_color": "#2b7a4b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
